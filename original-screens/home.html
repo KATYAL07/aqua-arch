@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AquaArch | Precision Marine Biopolymer Kinetics</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Syne:wght@600;700;800&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CDN -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Theme Configuration -->
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "secondary-fixed-dim": "#00e290",
+            "on-surface-variant": "#b9cacb",
+            "on-tertiary": "#003824",
+            "surface-variant": "#29373e",
+            "surface-bright": "#2d3b43",
+            "surface-container": "#132129",
+            "primary-container": "#00f2fe",
+            "tertiary-fixed-dim": "#4edea3",
+            "secondary-fixed": "#52ffac",
+            "on-background": "#d6e5ef",
+            "outline-variant": "#3a494b",
+            "background": "#07151c",
+            "primary-fixed-dim": "#00dce6",
+            "primary": "#e0fdff",
+            "inverse-surface": "#d6e5ef",
+            "on-secondary-container": "#007146",
+            "on-primary-fixed-variant": "#004f53",
+            "tertiary": "#e1ffec",
+            "surface-container-low": "#0f1d25",
+            "on-tertiary-container": "#006e4b",
+            "inverse-primary": "#00696f",
+            "secondary": "#f5fff5",
+            "on-secondary-fixed": "#002111",
+            "surface-container-highest": "#29373e",
+            "error": "#ffb4ab",
+            "secondary-container": "#00ffa3",
+            "surface-container-high": "#1e2c33",
+            "on-secondary-fixed-variant": "#005231",
+            "on-primary": "#00373a",
+            "on-primary-fixed": "#002022",
+            "on-primary-container": "#006a70",
+            "on-tertiary-fixed": "#002113",
+            "inverse-on-surface": "#24323a",
+            "surface-container-lowest": "#031017",
+            "surface-tint": "#00dce6",
+            "surface-dim": "#07151c",
+            "primary-fixed": "#6ff6ff",
+            "surface": "#07151c",
+            "on-error-container": "#ffdad6",
+            "tertiary-fixed": "#6ffbbe",
+            "on-secondary": "#003920",
+            "on-error": "#690005",
+            "on-tertiary-fixed-variant": "#005236",
+            "on-surface": "#d6e5ef",
+            "error-container": "#93000a",
+            "outline": "#849495",
+            "tertiary-container": "#67f4b7"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "gutter": "1.5rem",
+            "margin-mobile": "1.25rem",
+            "space-xl": "2.5rem",
+            "space-lg": "1.5rem",
+            "space-sm": "0.5rem",
+            "space-md": "1rem",
+            "space-xs": "0.25rem",
+            "margin": "3rem",
+            "gutter-mobile": "1rem"
+          },
+          "fontFamily": {
+            "headline-lg-mobile": ["Syne"],
+            "display-lg-mobile": ["Syne"],
+            "display-lg": ["Syne"],
+            "label-md": ["Inter"],
+            "body-lg": ["Inter"],
+            "body-md": ["Inter"],
+            "headline-md": ["Syne"],
+            "headline-sm": ["Syne"],
+            "headline-lg": ["Syne"],
+            "label-sm": ["Inter"],
+            "body-sm": ["Inter"]
+          },
+          "fontSize": {
+            "headline-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "display-lg-mobile": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+            "display-lg": ["56px", { "lineHeight": "64px", "letterSpacing": "-0.03em", "fontWeight": "800" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.06em", "fontWeight": "600" }],
+            "body-lg": ["18px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "400" }],
+            "body-md": ["15px", { "lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "400" }],
+            "headline-md": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "letterSpacing": "0em", "fontWeight": "600" }],
+            "headline-lg": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "label-sm": ["10px", { "lineHeight": "14px", "letterSpacing": "0.08em", "fontWeight": "600" }],
+            "body-sm": ["13px", { "lineHeight": "20px", "letterSpacing": "0em", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    /* Custom Micro-effects and Benthic Shimmers */
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      display: inline-block;
+      vertical-align: middle;
+      line-height: 1;
+    }
+    .shimmer-gradient {
+      background: linear-gradient(135deg, #e0fdff 0%, #00f2fe 45%, #00ffa3 95%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .radial-abyss {
+      background: radial-gradient(circle at 50% 15%, rgba(0, 242, 254, 0.12) 0%, rgba(0, 255, 163, 0.04) 40%, rgba(3, 16, 23, 0) 80%);
+    }
+    .hud-grid {
+      background-size: 32px 32px;
+      background-image: 
+        linear-gradient(to right, rgba(0, 242, 254, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 242, 254, 0.03) 1px, transparent 1px);
+    }
+    .hud-scanner-bar {
+      animation: scanSweep 4s ease-in-out infinite alternate;
+    }
+    @keyframes scanSweep {
+      0% { transform: translateY(0%); opacity: 0.2; }
+      50% { opacity: 0.8; }
+      100% { transform: translateY(280px); opacity: 0.2; }
+    }
+  </style>
+</head>
+<body class="bg-surface-container-lowest text-on-surface antialiased font-body-md relative overflow-x-hidden selection:bg-primary-container selection:text-surface-container-lowest">
+<!-- Ambient Bioluminescent Depth Background -->
+<div class="fixed inset-0 pointer-events-none hud-grid z-0"></div>
+<div class="fixed top-0 left-1/2 -translate-x-1/2 w-[1000px] h-[550px] radial-abyss pointer-events-none z-0"></div>
+<div class="fixed bottom-0 right-0 w-[600px] h-[600px] bg-[radial-gradient(ellipse_at_bottom_right,rgba(0,255,163,0.06),transparent_70%)] pointer-events-none z-0"></div>
+<!-- SHARED COMPONENT: TopNavBar -->
+<header class="bg-surface-container-low/70 dark:bg-surface-container-low/70 backdrop-blur-md text-primary dark:text-primary docked full-width top-0 sticky z-50 border-b border-outline-variant/30 shadow-[0_0_24px_-4px_rgba(0,242,254,0.15)]">
+<div class="flex justify-between items-center w-full px-gutter md:px-margin max-w-[1440px] mx-auto py-space-sm">
+<!-- Brand Anchor -->
+<a class="flex items-center gap-3 group" href="#">
+<div class="w-8 h-8 rounded-lg bg-surface-container-high border border-primary-container/40 flex items-center justify-center shadow-[0_0_12px_rgba(0,242,254,0.3)] group-hover:border-primary-container transition-colors duration-200">
+<span class="material-symbols-outlined text-primary-container text-[18px]">waves</span>
+</div>
+<div>
+<span class="text-headline-sm font-headline-sm font-bold tracking-tight text-primary dark:text-primary block leading-none">AquaArch</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant tracking-wider uppercase opacity-75">Precision Algae Kinetics</span>
+</div>
+</a>
+<!-- Desktop Nav Links -->
+<nav class="hidden md:flex items-center gap-8">
+<a class="text-primary dark:text-primary border-b-2 border-primary-container pb-1 font-semibold text-label-md font-label-md tracking-wider" href="#home">Home</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-primary transition-colors duration-200 text-label-md font-label-md tracking-wider" href="#catalog">Catalog</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-primary transition-colors duration-200 text-label-md font-label-md tracking-wider" href="#scanner">3D Scanner</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-primary transition-colors duration-200 text-label-md font-label-md tracking-wider" href="#technology">Technology</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-primary transition-colors duration-200 text-label-md font-label-md tracking-wider" href="#story">Timeline &amp; Story</a>
+</nav>
+<!-- Trailing Action Clustered -->
+<div class="flex items-center gap-4">
+<button class="bg-gradient-to-r from-primary-container to-secondary-container text-surface-container-lowest font-label-md text-label-md px-5 py-2.5 rounded-full font-semibold hover:text-primary-container hover:shadow-[0_0_20px_rgba(0,242,254,0.45)] transition-all duration-200 active:scale-[0.98] flex items-center gap-2">
+<span>Open Fit Scanner</span>
+<span class="material-symbols-outlined text-[16px]">view_in_ar</span>
+</button>
+<button aria-label="Account" class="text-on-surface-variant hover:text-primary p-2 transition-colors duration-200 flex items-center justify-center rounded-full hover:bg-surface-variant/40">
+<span class="material-symbols-outlined">account_circle</span>
+</button>
+</div>
+</div>
+</header>
+<main class="relative z-10">
+<!-- HERO SECTION -->
+<section class="min-h-[calc(100vh-80px)] flex flex-col justify-center px-gutter md:px-margin max-w-[1440px] mx-auto pt-8 pb-16" id="home">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+<!-- Left: Computational Luxury Messaging -->
+<div class="lg:col-span-7 flex flex-col items-start gap-6">
+<!-- Luminous Telemetry Badge -->
+<div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-surface-container-low/80 border border-primary-container/20 backdrop-blur-md shadow-[0_0_12px_rgba(0,242,254,0.1)]">
+<span class="w-2 h-2 rounded-full bg-secondary-container animate-ping"></span>
+<span class="w-2 h-2 rounded-full bg-secondary-container -ml-4"></span>
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-primary-container font-semibold">Ocean-grown · Algae-based biopolymers</span>
+</div>
+<!-- Futuristic Headline -->
+<h1 class="hidden md:block font-display-lg text-display-lg tracking-tight text-left">
+<span class="shimmer-gradient">Step on the future of Earth.</span>
+</h1>
+<h1 class="block md:hidden font-display-lg-mobile text-display-lg-mobile tracking-tight text-left">
+<span class="shimmer-gradient">Step on the future of Earth.</span>
+</h1>
+<!-- Value Pitch -->
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl leading-relaxed">
+            Biodegradable shoe insoles grown from marine algae. Personalized to your foot biomechanics via spatial parametric scanning. Zero synthetic plastic. Zero landfill residue.
+          </p>
+<!-- Dual CTAs -->
+<div class="flex flex-wrap items-center gap-4 pt-2 w-full sm:w-auto">
+<a class="w-full sm:w-auto text-center px-8 py-3.5 rounded-full bg-gradient-to-r from-[#00f2fe] to-[#00ffa3] text-surface-container-lowest font-label-md text-label-md font-bold tracking-wide shadow-[0_0_24px_rgba(0,242,254,0.35)] hover:shadow-[0_0_32px_rgba(0,242,254,0.6)] active:scale-[0.98] transition-all duration-200" href="#catalog">
+              Shop Insoles
+            </a>
+<a class="w-full sm:w-auto text-center px-8 py-3.5 rounded-full bg-surface-container-high/60 backdrop-blur-md border border-primary-container/30 text-primary font-label-md text-label-md font-semibold tracking-wide hover:border-secondary-container/60 hover:text-secondary-fixed transition-all duration-200 flex items-center justify-center gap-2 group" href="#scanner">
+<span>Try Fit Finder</span>
+<span class="text-secondary-container group-hover:translate-x-0.5 transition-transform">✦</span>
+</a>
+</div>
+<!-- Dynamic Environmental Proof Chip -->
+<div class="pt-4 flex items-center gap-4 border-t border-outline-variant/30 w-full mt-2">
+<div class="flex -space-x-2 overflow-hidden">
+<span class="inline-block h-8 w-8 rounded-full ring-2 ring-surface-container bg-surface-container-high text-center leading-8 font-label-sm text-secondary-container font-mono">98%</span>
+<span class="inline-block h-8 w-8 rounded-full ring-2 ring-surface-container bg-surface-container-highest text-center leading-8 font-label-sm text-primary-container font-mono">PHA</span>
+<span class="inline-block h-8 w-8 rounded-full ring-2 ring-surface-container bg-surface-container-low text-center leading-8 font-label-sm text-tertiary-fixed font-mono">H₂O</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+              Stabilized cellular hydrogel tested by <span class="text-primary font-medium">Benthic Biomechanics Lab</span> for 1.8M gait cycles.
+            </p>
+</div>
+</div>
+<!-- Right: 3D Stage Glass HUD Visualizer -->
+<div class="lg:col-span-5 relative">
+<div class="relative w-full rounded-2xl bg-surface-container-low/70 border border-primary-container/20 backdrop-blur-xl p-6 overflow-hidden shadow-[0_0_40px_-10px_rgba(0,242,254,0.2)]">
+<!-- Biometric Toolpath Stream Header -->
+<div class="flex items-center justify-between pb-4 border-b border-white/5 font-mono text-[11px] text-on-surface-variant">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-primary-container animate-pulse"></span>
+<span class="text-primary tracking-wider uppercase">LATTICE // MAP_042</span>
+</div>
+<span class="text-secondary-container">ALG-COMP_V2.9</span>
+</div>
+<!-- Insole Specimen Viewport -->
+<div class="relative py-8 flex flex-col items-center justify-center">
+<div class="hud-scanner-bar absolute top-6 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-primary-container to-transparent pointer-events-none"></div>
+<img class="w-64 h-80 object-contain drop-shadow-[0_0_35px_rgba(0,242,254,0.35)] relative z-10 transition-transform duration-500 hover:scale-105" data-alt="High-tech glowing 3D biometric foot insole rendering made of bioluminescent translucent seafoam green and electric cyan marine algae polymer lattice. High angle studio macro shot on an abyssal dark oceanic glass surface with luminous depth grids and water refraction." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAr3Tn0kE7vNSc7HRNxJ5cfQ6Yp-Iwiwk2Y7HOhNFPQMFtAiEaUVJVsyKFfJMiZxT8hpxRx5iloiX1i9n4DHtIhXGgj4yPP6kPOrxt2V2LUBFNTvkzWRTQtZ0TNeJeCH4BHrHzi75s6e9EM78cBtigv7P0LQUFcMULUOs9hV1GxZ6QcA1tJnXiY_F89R0PQSlmdtDlj0gaF8qk1ccGChnsDKDxnOOSS8MYL5Dan3UhqnBfKlk43nrW-Iw"/>
+<!-- HUD Micro Overlays -->
+<div class="absolute bottom-6 left-4 bg-surface-container-lowest/80 backdrop-blur-md px-3 py-2 rounded border border-primary-container/20 font-mono text-[11px]">
+<div class="text-on-surface-variant text-[10px] uppercase">Heel Cushion Density</div>
+<div class="text-primary font-semibold">142.4 kPa · Dynamic</div>
+</div>
+<div class="absolute top-12 right-4 bg-surface-container-lowest/80 backdrop-blur-md px-3 py-2 rounded border border-secondary-container/20 font-mono text-[11px]">
+<div class="text-on-surface-variant text-[10px] uppercase">Medial Arch Angle</div>
+<div class="text-secondary-fixed font-semibold">+18.5° Neutralized</div>
+</div>
+</div>
+<!-- Insole Sub-Inset Telemetry Stream -->
+<div class="rounded-lg bg-surface-container-lowest/90 border border-outline-variant/30 p-3.5 grid grid-cols-3 gap-2 text-center font-mono text-[11px]">
+<div>
+<span class="text-on-surface-variant block text-[10px]">RECOVERY</span>
+<span class="text-primary-container font-bold">99.4%</span>
+</div>
+<div class="border-x border-outline-variant/30">
+<span class="text-on-surface-variant block text-[10px]">WEIGHT</span>
+<span class="text-secondary-fixed font-bold">34.2g</span>
+</div>
+<div>
+<span class="text-on-surface-variant block text-[10px]">DECAY LIFE</span>
+<span class="text-tertiary-fixed font-bold">60 Days</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Key Metrics Counter Strip (Bento Strip) -->
+<div class="mt-14 grid grid-cols-2 lg:grid-cols-4 gap-4">
+<div class="rounded-xl bg-surface-container-low/60 border border-white/5 backdrop-blur-md p-5 flex flex-col justify-between">
+<span class="font-display-lg text-[32px] md:text-[40px] leading-tight font-extrabold text-primary-container">94%</span>
+<div>
+<div class="font-label-md text-label-md font-semibold text-primary">Less Plastic Waste</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Replaces EVA &amp; polyurethane fossil foams.</p>
+</div>
+</div>
+<div class="rounded-xl bg-surface-container-low/60 border border-white/5 backdrop-blur-md p-5 flex flex-col justify-between">
+<span class="font-display-lg text-[32px] md:text-[40px] leading-tight font-extrabold text-secondary-container">60 Days</span>
+<div>
+<div class="font-label-md text-label-md font-semibold text-primary">Marine Biodegradation</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Dissolves harmlessly in saltwater &amp; soil.</p>
+</div>
+</div>
+<div class="rounded-xl bg-surface-container-low/60 border border-white/5 backdrop-blur-md p-5 flex flex-col justify-between">
+<span class="font-display-lg text-[32px] md:text-[40px] leading-tight font-extrabold text-primary-fixed">3 Tiers</span>
+<div>
+<div class="font-label-md text-label-md font-semibold text-primary">Biomechanical Precision</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">EcoSupport, EcoDomes, &amp; EcoStrides PHA.</p>
+</div>
+</div>
+<div class="rounded-xl bg-surface-container-low/60 border border-white/5 backdrop-blur-md p-5 flex flex-col justify-between">
+<span class="font-display-lg text-[32px] md:text-[40px] leading-tight font-extrabold text-secondary-fixed">40MT</span>
+<div>
+<div class="font-label-md text-label-md font-semibold text-primary">Algae Repurposed</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Eutrophic blooms converted to kinetics.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- PROBLEM & SOLUTION SECTION -->
+<section class="py-20 px-gutter md:px-margin max-w-[1440px] mx-auto border-t border-outline-variant/20 relative" id="story">
+<div class="mb-12">
+<div class="inline-flex items-center gap-2 font-mono text-label-sm text-primary-container tracking-widest uppercase mb-2">
+<span>// 01 ARCHITECTURE &amp; IMPERATIVE</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg font-bold tracking-tight text-primary">
+          The Footwear Crisis <span class="text-on-surface-variant font-light">vs</span> The Wasted Resource
+        </h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-3xl mt-3">
+          Sneakers prioritize ephemeral aesthetics over structural kinetics. Meanwhile, coastal oceanic blooms create dead zones worldwide. AquaArch closes the biomechanical-ecological loop.
+        </p>
+</div>
+<!-- Problem Statement vs Ecological Inversion Bento -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-12">
+<!-- Problem Card -->
+<div class="lg:col-span-5 rounded-2xl bg-surface-container-low/80 border border-error/20 p-8 flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-6">
+<span class="px-3 py-1 rounded bg-error-container/40 text-error font-mono text-[11px] uppercase tracking-wider font-semibold">The Chronic Issue</span>
+<span class="material-symbols-outlined text-error text-[24px]">crisis_alert</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm font-semibold text-primary mb-4">87% of People Suffer Gait Fatigue</h3>
+<div class="space-y-4 font-body-md text-body-md text-on-surface-variant">
+<p><strong class="text-on-background">The Footwear Crisis:</strong> Flat-lasted insoles cause kinetic misalignment, plantar stress, and knee torque.</p>
+<p><strong class="text-on-background">The Environmental Toll:</strong> Traditional foam insoles (EVA) take over 1,000 years to decompose in oceans.</p>
+<p><strong class="text-on-background">The Wasted Biomass:</strong> 40 Megatons of wild algae choke aquatic coral beds each year without regenerative harvesting.</p>
+</div>
+</div>
+<div class="mt-8 pt-4 border-t border-outline-variant/30 font-mono text-label-sm text-error/80 flex items-center justify-between">
+<span>FOSSIL PLASTIC INFLUX</span>
+<span>+280,000 TONS/YR</span>
+</div>
+</div>
+<!-- Solution Inversion Cards (3 Columns) -->
+<div class="lg:col-span-7 grid grid-cols-1 md:grid-cols-3 gap-4">
+<!-- Glass Card 1 -->
+<div class="rounded-2xl bg-surface-container-low/70 border border-white/5 backdrop-blur-md p-6 flex flex-col justify-between hover:border-primary-container/40 transition-colors duration-300">
+<div>
+<div class="w-10 h-10 rounded-lg bg-surface-container-high border border-primary-container/30 flex items-center justify-center text-primary-container mb-6">
+<span class="material-symbols-outlined">water_drop</span>
+</div>
+<h4 class="font-headline-sm text-headline-sm font-semibold text-primary mb-2">Algae Sourced</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+                Deep-sea kelp &amp; coastal microalgae harvested from hyper-eutrophic water reservoirs, requiring zero freshwater or arable soil.
+              </p>
+</div>
+<div class="mt-6 pt-3 border-t border-white/5 font-mono text-[11px] text-secondary-container">
+              CLEARING DEAD ZONES
+            </div>
+</div>
+<!-- Glass Card 2 -->
+<div class="rounded-2xl bg-surface-container-low/70 border border-white/5 backdrop-blur-md p-6 flex flex-col justify-between hover:border-primary-container/40 transition-colors duration-300">
+<div>
+<div class="w-10 h-10 rounded-lg bg-surface-container-high border border-secondary-container/30 flex items-center justify-center text-secondary-container mb-6">
+<span class="material-symbols-outlined">biotech</span>
+</div>
+<h4 class="font-headline-sm text-headline-sm font-semibold text-primary mb-2">Biopolymer Matrix</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+                Synthesized into ultra-resilient PHA &amp; PHB polymers that surpass standard petrochemical insoles in rebound elasticity.
+              </p>
+</div>
+<div class="mt-6 pt-3 border-t border-white/5 font-mono text-[11px] text-primary-container">
+              THERMAL STABILITY: 74°C
+            </div>
+</div>
+<!-- Glass Card 3 -->
+<div class="rounded-2xl bg-surface-container-low/70 border border-white/5 backdrop-blur-md p-6 flex flex-col justify-between hover:border-primary-container/40 transition-colors duration-300">
+<div>
+<div class="w-10 h-10 rounded-lg bg-surface-container-high border border-tertiary-container/30 flex items-center justify-center text-tertiary-fixed mb-6">
+<span class="material-symbols-outlined">recycling</span>
+</div>
+<h4 class="font-headline-sm text-headline-sm font-semibold text-primary mb-2">Fully Circular</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+                Ocean-compostable within 60 to 120 days. Decomposes naturally into marine nitrates and safe non-toxic bio-nutrients.
+              </p>
+</div>
+<div class="mt-6 pt-3 border-t border-white/5 font-mono text-[11px] text-tertiary-fixed">
+              ZERO MICROPLASTICS
+            </div>
+</div>
+</div>
+</div>
+</section>
+<!-- CATALOG / BASE PRODUCTS (Price Ladder) -->
+<section class="py-20 px-gutter md:px-margin max-w-[1440px] mx-auto border-t border-outline-variant/20" id="catalog">
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-12">
+<div>
+<span class="font-mono text-label-sm text-primary-container tracking-widest uppercase mb-2 block">// 02 PRECISION TIERS</span>
+<h2 class="font-headline-lg text-headline-lg font-bold tracking-tight text-primary">Base Kinetic Formulations</h2>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-md mt-4 md:mt-0">
+          From daily kinetic alignment to hyper-dense dynamic PHA shock dispersion. Built around your unique 3D scan profile.
+        </p>
+</div>
+<!-- 3 Tier Cards -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- Product 1: EcoSupport -->
+<div class="rounded-2xl bg-surface-container-low/70 border border-outline-variant/30 backdrop-blur-md p-8 flex flex-col justify-between group hover:border-primary-container/50 transition-all duration-300">
+<div>
+<div class="flex justify-between items-start mb-6">
+<span class="px-3 py-1 rounded-full bg-surface-container-high text-primary font-mono text-[11px] tracking-wider uppercase border border-white/5">Tier 01</span>
+<span class="font-mono text-headline-sm font-bold text-primary">₹799</span>
+</div>
+<div class="h-48 w-full flex items-center justify-center relative my-4">
+<div class="w-32 h-32 rounded-full bg-primary-container/10 filter blur-xl group-hover:bg-primary-container/20 transition-all"></div>
+<img class="h-44 object-contain relative z-10 drop-shadow-[0_0_15px_rgba(0,242,254,0.25)]" data-alt="Technical blueprint render of an ergonomic footbed insole crafted from translucent mint green algae polylactic acid biopolymer. Modern minimal studio product shot on deep dark benthic surface with subtle luminescence." src="https://lh3.googleusercontent.com/aida-public/AB6AXuClyB85nTmrSa_dML-VuYgI4o-lKF1SzAN4HN2zkdzt_o-7ZjrjRI08pDUQl19yjPUI2Ku6FPHHPYcJSX4xJGWldmMup6Vry-Nne6PTkX4HEzyAzeInq-EaJ3HHrlM0U6ZT9pWvT-TyEC3NMTUALqMoy6gYFNgfloetshDgZdfO9B0W-06RgH62bADeWhRotzNyAMooVigzwHGkRMyVMxYg7J2IDzLeHHATrv0ZNDLgu9rbxqHpCmCAhA"/>
+</div>
+<h3 class="font-headline-sm text-headline-sm font-bold text-primary mb-1">EcoSupport</h3>
+<p class="font-label-sm text-label-sm text-secondary-container uppercase tracking-wider mb-4">Polylactic Acid Matrix (PLA)</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+              Standard everyday orthotic geometry. High-resilience plant/algae lattice engineered for neutral everyday strides and reduced heel strike fatigue.
+            </p>
+</div>
+<div class="mt-8 pt-6 border-t border-outline-variant/30 flex items-center justify-between">
+<span class="font-mono text-[11px] text-on-surface-variant">SCAN INCLUDED</span>
+<button class="px-4 py-2 rounded-full bg-surface-container-high hover:bg-primary-container hover:text-surface-container-lowest text-primary text-label-md font-semibold transition-all">
+              Configure
+            </button>
+</div>
+</div>
+<!-- Product 2: EcoDomes (Featured) -->
+<div class="rounded-2xl bg-surface-container-high/60 border border-primary-container/40 backdrop-blur-md p-8 flex flex-col justify-between group relative shadow-[0_0_30px_-5px_rgba(0,242,254,0.25)]">
+<div class="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-gradient-to-r from-primary-container to-secondary-container text-surface-container-lowest font-mono text-[11px] font-bold tracking-wider uppercase">
+            POPULAR SPECIFICATION
+          </div>
+<div>
+<div class="flex justify-between items-start mb-6">
+<span class="px-3 py-1 rounded-full bg-primary-container/20 text-primary-container font-mono text-[11px] tracking-wider uppercase border border-primary-container/30">Tier 02</span>
+<span class="font-mono text-headline-sm font-bold text-primary-container">₹1,199</span>
+</div>
+<div class="h-48 w-full flex items-center justify-center relative my-4">
+<div class="w-36 h-36 rounded-full bg-secondary-container/15 filter blur-xl group-hover:bg-secondary-container/25 transition-all"></div>
+<img class="h-44 object-contain relative z-10 drop-shadow-[0_0_20px_rgba(0,255,163,0.35)]" data-alt="Bioluminescent cyan and electric emerald biomechanical shoe insole showing dome shaped arch support chambers. High resolution 3D generative toolpath product photo on dark refractive oceanic glass." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBGwFJNDh-Zir1S1cXODl11X-wst3-KydMUxds3VYahbciX7tcTaTxKZEImHVLzbOVEiwlLm4SmfgADFiHi-9Siv7TB8TjaaOK4a9_mGVPcy6YG8-3hvCyp2uw2bj-seEzOqK2eAy9c_clUXdfx0N5JXVRloLoTjWb8PjDXR8gmaYyQ4tpYA6hlFFk16qDQwPXj4PS3LY2FVjIig9DdolQI1IZEKPiWsRhBo73_ySDh21SVoQW12A-eUA"/>
+</div>
+<h3 class="font-headline-sm text-headline-sm font-bold text-primary mb-1">EcoDomes</h3>
+<p class="font-label-sm text-label-sm text-primary-container uppercase tracking-wider mb-4">Polyhydroxybutyrate (PHB)</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+              Zoned micro-dome compression architecture for enhanced plantar vault stabilization. 42% higher rebound damping for active city walking and training.
+            </p>
+</div>
+<div class="mt-8 pt-6 border-t border-outline-variant/30 flex items-center justify-between">
+<span class="font-mono text-[11px] text-secondary-container">EXPEDITE SCAN</span>
+<button class="px-4 py-2 rounded-full bg-primary-container text-surface-container-lowest font-label-md font-bold shadow-[0_0_15px_rgba(0,242,254,0.4)] hover:brightness-110 transition-all">
+              Configure
+            </button>
+</div>
+</div>
+<!-- Product 3: EcoStrides -->
+<div class="rounded-2xl bg-surface-container-low/70 border border-outline-variant/30 backdrop-blur-md p-8 flex flex-col justify-between group hover:border-secondary-container/50 transition-all duration-300">
+<div>
+<div class="flex justify-between items-start mb-6">
+<span class="px-3 py-1 rounded-full bg-surface-container-high text-primary font-mono text-[11px] tracking-wider uppercase border border-white/5">Tier 03</span>
+<span class="font-mono text-headline-sm font-bold text-primary">₹2,099</span>
+</div>
+<div class="h-48 w-full flex items-center justify-center relative my-4">
+<div class="w-32 h-32 rounded-full bg-secondary-fixed/10 filter blur-xl group-hover:bg-secondary-fixed/20 transition-all"></div>
+<img class="h-44 object-contain relative z-10 drop-shadow-[0_0_15px_rgba(82,255,172,0.25)]" data-alt="Futuristic dark emerald green custom orthotic insole with intricate generative cellular lattice structures. Photorealistic macro rendering on high tech biometric laboratory table with cyan backlighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBpm-2zir_32QSA2PGMMuVUaNiosfe2mvzX4QHJruM-mQswO5JWeaV0udLpbHxI6wCxYFquSPCLcX3SX3NKKY8fiNyxHM423NbNh2Vo1zF_t-tiPmKt9Ju-r-CmAxvYoRwgd8LZLWQ-5mJI67BfaY9GT8nefOg5eQnHANK6mYm5CmSgLPX8svww-Lcpb0U6LZ5xmJGYWwoLFWnSMTc6UwBNFVAcKrnHWGEcppnW1ZpEpUvjKugyCFs4sg"/>
+</div>
+<h3 class="font-headline-sm text-headline-sm font-bold text-primary mb-1">EcoStrides</h3>
+<p class="font-label-sm text-label-sm text-tertiary-fixed uppercase tracking-wider mb-4">Polyhydroxyalkanoates (PHA)</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+              Pro biomechanical grade. Variable density Voronoi cellular structure optimized via machine learning for severe pronation, distance athletics, and total zero-plastic circularity.
+            </p>
+</div>
+<div class="mt-8 pt-6 border-t border-outline-variant/30 flex items-center justify-between">
+<span class="font-mono text-[11px] text-on-surface-variant">DYNAMIC LATTICE</span>
+<button class="px-4 py-2 rounded-full bg-surface-container-high hover:bg-secondary-container hover:text-surface-container-lowest text-primary text-label-md font-semibold transition-all">
+              Configure
+            </button>
+</div>
+</div>
+</div>
+<!-- Price Ladder Linear Visualizer Bar -->
+<div class="mt-12 p-6 rounded-xl bg-surface-container-low/40 border border-outline-variant/30 backdrop-blur-md">
+<div class="flex items-center justify-between font-mono text-label-sm text-on-surface-variant mb-4">
+<span>TIER SELECTION SPECTRUM</span>
+<span class="text-secondary-container">*Extra ₹99 applied for specialized arch scanning calibration</span>
+</div>
+<div class="relative w-full h-2 bg-surface-container-high rounded-full overflow-hidden flex items-center">
+<div class="h-full bg-gradient-to-r from-primary-container via-secondary-container to-secondary-fixed w-full rounded-full"></div>
+</div>
+<div class="flex justify-between items-center font-mono text-[11px] text-primary mt-3">
+<span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-primary-container"></span> EcoSupport · ₹799</span>
+<span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-secondary-container"></span> EcoDomes · ₹1,199</span>
+<span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-secondary-fixed"></span> EcoStrides · ₹2,099</span>
+</div>
+</div>
+</section>
+<!-- MANUFACTURING & BIOMECHANICS LAB -->
+<section class="py-20 px-gutter md:px-margin max-w-[1440px] mx-auto border-t border-outline-variant/20" id="technology">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+<!-- Left: Technical Readouts -->
+<div class="lg:col-span-6 space-y-6">
+<div class="inline-flex items-center gap-2 font-mono text-label-sm text-secondary-container tracking-widest uppercase">
+<span>// 03 CLOSED-LOOP SYNTHESIS</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg font-bold tracking-tight text-primary">
+            Rigorous Biological Engineering
+          </h2>
+<p class="font-body-md text-body-md text-on-surface-variant">
+            AquaArch converts volatile marine overgrowth into inert, dermatologically certified cellular elastomers through thermal conditioning and moisture evacuation.
+          </p>
+<div class="space-y-4 pt-2">
+<div class="p-4 rounded-xl bg-surface-container-low/70 border border-white/5 flex gap-4">
+<span class="material-symbols-outlined text-primary-container text-[24px]">thermostat</span>
+<div>
+<h4 class="font-headline-sm text-[16px] text-primary font-semibold">Thermal Stabilization</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Drying and cell lysis prevent melting, microbial rot, or hydrolytic degradation during extreme sweat and friction.</p>
+</div>
+</div>
+<div class="p-4 rounded-xl bg-surface-container-low/70 border border-white/5 flex gap-4">
+<span class="material-symbols-outlined text-secondary-container text-[24px]">verified</span>
+<div>
+<h4 class="font-headline-sm text-[16px] text-primary font-semibold">Dermatological Invariance</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Sourced solely from benign food-grade marine strains: <em class="text-secondary-fixed font-mono not-italic">Spirulina, Chlorella &amp; Dunaliella Salina</em>.</p>
+</div>
+</div>
+<div class="p-4 rounded-xl bg-surface-container-low/70 border border-white/5 flex gap-4">
+<span class="material-symbols-outlined text-primary-fixed text-[24px]">science</span>
+<div>
+<h4 class="font-headline-sm text-[16px] text-primary font-semibold">Mechanical Stress Testing</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Every custom batch undergoes 1.8M cycle pneumatic impact trials without permanent compression set.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Right: Modern Bioreactor Graphic -->
+<div class="lg:col-span-6 relative">
+<div class="rounded-2xl bg-surface-container-low/80 border border-primary-container/20 p-6 backdrop-blur-xl relative overflow-hidden shadow-[0_0_40px_-5px_rgba(0,242,254,0.15)]">
+<div class="flex items-center justify-between pb-4 border-b border-white/10 font-mono text-label-sm text-on-surface-variant">
+<span>BIO-REACTOR FACILITY // PACIFIC SECTOR</span>
+<span class="text-secondary-container">STATUS: ACTIVE SEQUENCE</span>
+</div>
+<div class="relative py-6">
+<img class="w-full h-80 object-cover rounded-xl border border-white/5" data-alt="A clean, state of the art marine biotechnology synthesis laboratory featuring sleek bioreactor tanks filled with glowing teal and emerald algae cultivation. Crisp cinematic lighting, futuristic minimalism, hyper detailed industrial design in deep ocean dark mode." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDoLb-pzhJxG5rdSA5vwQcOnmIp2ttjqM7t-wmbfE0leJoeNG7o9n1bPAX9ZreaKyuCc0kwjd3_XvFRNjTDKfC6LgNtkrM86Wdd7XNro6KyfpflArddIqJ_cwT0bI20fJ6Bh7Oyyt-yTxO18bXqNdosCcbjPk3S57bGU1bWphmRVqW5LjcTTtduGQ4_rWM7fseh-UfgznlQZ5KGRn4SjQ_MUaNH9AfnDRaOQdz3ulzP75cbooYeJfpcLg"/>
+<!-- Telemetry HUD Chips on Image -->
+<div class="absolute top-10 left-10 bg-surface-container-lowest/85 backdrop-blur-md px-3.5 py-2 rounded border border-primary-container/30 font-mono text-[11px]">
+<span class="text-on-surface-variant block text-[10px]">CULTURE DENSITY</span>
+<span class="text-primary-container font-bold">4.82 g/L CO₂ FIX</span>
+</div>
+<div class="absolute bottom-10 right-10 bg-surface-container-lowest/85 backdrop-blur-md px-3.5 py-2 rounded border border-secondary-container/30 font-mono text-[11px]">
+<span class="text-on-surface-variant block text-[10px]">PH RESISTANCE</span>
+<span class="text-secondary-fixed font-bold">STABLE [6.4 - 8.2]</span>
+</div>
+</div>
+<!-- Micro Algae Species Readout -->
+<div class="grid grid-cols-2 md:grid-cols-4 gap-2 pt-2 font-mono text-[10px] text-on-surface-variant">
+<div class="p-2 rounded bg-surface-container-lowest/80 border border-white/5">
+<span class="text-secondary-fixed block font-bold">SPIRULINA</span>
+                Dietary Grade
+              </div>
+<div class="p-2 rounded bg-surface-container-lowest/80 border border-white/5">
+<span class="text-primary-container block font-bold">CHLORELLA</span>
+                Immune Hydrogel
+              </div>
+<div class="p-2 rounded bg-surface-container-lowest/80 border border-white/5">
+<span class="text-tertiary-fixed block font-bold">DUNALIELLA</span>
+                Skin Elastin Matrix
+              </div>
+<div class="p-2 rounded bg-surface-container-lowest/80 border border-white/5">
+<span class="text-primary-fixed block font-bold">HAEMATOCOCCUS</span>
+                Antioxidant Shield
+              </div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- HOW IT WORKS: 4-STEP TIMELINE -->
+<section class="py-20 px-gutter md:px-margin max-w-[1440px] mx-auto border-t border-outline-variant/20">
+<div class="text-center max-w-2xl mx-auto mb-16">
+<span class="font-mono text-label-sm text-primary-container tracking-widest uppercase mb-2 block">// 04 SEQUENTIAL PIPELINE</span>
+<h2 class="font-headline-lg text-headline-lg font-bold tracking-tight text-primary">From Coastal Bloom to Kinetic Arch</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-4 gap-6 relative">
+<!-- Step 1 -->
+<div class="rounded-xl bg-surface-container-low/60 border border-white/5 p-6 backdrop-blur-md relative group hover:border-primary-container/40 transition-colors">
+<div class="font-mono text-display-lg text-[44px] font-extrabold text-primary-container/20 group-hover:text-primary-container/40 transition-colors mb-2">01</div>
+<span class="font-label-sm text-label-sm text-secondary-container uppercase tracking-widest font-mono">Harvest</span>
+<h3 class="font-headline-sm text-[18px] text-primary font-semibold mt-2 mb-2">Ocean Cleanup</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">We responsibly collect non-pathogenic excess algal blooms that suffocate delicate aquatic flora.</p>
+</div>
+<!-- Step 2 -->
+<div class="rounded-xl bg-surface-container-low/60 border border-white/5 p-6 backdrop-blur-md relative group hover:border-secondary-container/40 transition-colors">
+<div class="font-mono text-display-lg text-[44px] font-extrabold text-secondary-container/20 group-hover:text-secondary-container/40 transition-colors mb-2">02</div>
+<span class="font-label-sm text-label-sm text-secondary-container uppercase tracking-widest font-mono">Synthesize</span>
+<h3 class="font-headline-sm text-[18px] text-primary font-semibold mt-2 mb-2">PHA Matrix</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Biomass is dehydrated, purified, and bonded into biodegradable cellular polymers without oil reagents.</p>
+</div>
+<!-- Step 3 -->
+<div class="rounded-xl bg-surface-container-low/60 border border-primary-container/30 p-6 backdrop-blur-md relative group hover:border-primary-container/60 transition-colors shadow-[0_0_20px_rgba(0,242,254,0.1)]">
+<div class="font-mono text-display-lg text-[44px] font-extrabold text-primary-fixed/30 group-hover:text-primary-fixed/60 transition-colors mb-2">03</div>
+<span class="font-label-sm text-label-sm text-primary-container uppercase tracking-widest font-mono">AI 3D Scan</span>
+<h3 class="font-headline-sm text-[18px] text-primary font-semibold mt-2 mb-2">Custom Geometry</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Your smartphone LiDAR or camera captures medial arch pressure maps to compute exact lattice tension.</p>
+</div>
+<!-- Step 4 -->
+<div class="rounded-xl bg-surface-container-low/60 border border-white/5 p-6 backdrop-blur-md relative group hover:border-tertiary-container/40 transition-colors">
+<div class="font-mono text-display-lg text-[44px] font-extrabold text-tertiary-fixed/20 group-hover:text-tertiary-fixed/40 transition-colors mb-2">04</div>
+<span class="font-label-sm text-label-sm text-tertiary-fixed uppercase tracking-widest font-mono">Compost</span>
+<h3 class="font-headline-sm text-[18px] text-primary font-semibold mt-2 mb-2">Zero Residue</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">After 18 months of rigorous daily support, decompose in home garden soil or return to ocean water safely.</p>
+</div>
+</div>
+</section>
+<!-- 3D FIT SCANNER INTERACTIVE PROMPT BANNER -->
+<section class="py-16 px-gutter md:px-margin max-w-[1440px] mx-auto" id="scanner">
+<div class="rounded-3xl bg-gradient-to-r from-surface-container to-surface-container-low border border-primary-container/30 p-8 md:p-12 backdrop-blur-2xl relative overflow-hidden shadow-[0_0_50px_-15px_rgba(0,242,254,0.3)]">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
+<div class="lg:col-span-8 space-y-4">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded bg-primary-container/10 border border-primary-container/30 font-mono text-[11px] text-primary-container uppercase tracking-wider">
+<span class="w-2 h-2 rounded-full bg-secondary-container animate-pulse"></span>
+              LiDAR &amp; Optical Spatial Telemetry
+            </div>
+<h2 class="font-headline-lg text-headline-lg font-bold text-primary">
+              Calibrate Your Custom Insole in 45 Seconds.
+            </h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl">
+              Place your foot on any standard A4 paper sheet. Our camera neural net captures over 24,000 spatial coordinates to generate your personalized biomechanical toolpath.
+            </p>
+<div class="pt-4 flex flex-wrap gap-4">
+<button class="px-8 py-3.5 rounded-full bg-gradient-to-r from-primary-container to-secondary-container text-surface-container-lowest font-label-md text-label-md font-bold hover:shadow-[0_0_24px_rgba(0,242,254,0.5)] transition-all active:scale-[0.98] flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">document_scanner</span>
+<span>Launch Camera Scanner</span>
+</button>
+<button class="px-6 py-3.5 rounded-full bg-surface-container-high/80 border border-outline-variant/50 text-on-surface hover:text-primary font-label-md text-label-md transition-all">
+                Learn Scanning Protocol
+              </button>
+</div>
+</div>
+<div class="lg:col-span-4 flex justify-center">
+<div class="w-64 h-64 rounded-2xl bg-surface-container-lowest/80 border border-primary-container/40 p-4 flex flex-col items-center justify-center text-center relative">
+<span class="material-symbols-outlined text-[64px] text-primary-container/80 mb-2">qr_code_scanner</span>
+<span class="font-mono text-label-sm text-primary uppercase tracking-wider">Mobile Handshake</span>
+<p class="font-body-sm text-[12px] text-on-surface-variant mt-1">Scan code with phone to initiate high-precision true-depth scan.</p>
+<div class="mt-4 px-3 py-1 rounded bg-surface-container-high font-mono text-[10px] text-secondary-container">
+                iOS 15+ / WebXR Ready
+              </div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- FAQ SECTION (Biological Safety Clarifications) -->
+<section class="py-16 px-gutter md:px-margin max-w-[1440px] mx-auto border-t border-outline-variant/20">
+<div class="max-w-3xl mx-auto space-y-6">
+<div class="text-center mb-8">
+<span class="font-mono text-label-sm text-primary-container tracking-widest uppercase mb-1 block">// 05 VERIFICATION</span>
+<h2 class="font-headline-md text-headline-md font-bold text-primary">Microbial Safety &amp; Preservation</h2>
+</div>
+<div class="p-6 rounded-xl bg-surface-container-low/70 border border-white/5">
+<h4 class="font-headline-sm text-[17px] font-semibold text-primary mb-2">Could algae cause foot skin infections or decay inside my shoe?</h4>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+            No. AquaArch insoles exclusively utilize purified, non-pathogenic, food-certified species (<em class="text-secondary-fixed not-italic font-mono">Spirulina, Chlorella</em>). During synthesis, moisture is extracted below 0.2%, rendering the biopolymer bacteriostatic and inert to foot odor or microbial proliferation.
+          </p>
+</div>
+<div class="p-6 rounded-xl bg-surface-container-low/70 border border-white/5">
+<h4 class="font-headline-sm text-[17px] font-semibold text-primary mb-2">How long will the insoles last during daily athletic training?</h4>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+            Under continuous daily stress (running, cross-training, hiking), our PHB/PHA structures retain architectural resilience for over 18 to 24 months. Biodegradation only triggers when exposed to active compost bacteria or warm ocean saltwater beds.
+          </p>
+</div>
+</div>
+</section>
+</main>
+<!-- SHARED COMPONENT: Footer -->
+<footer class="bg-surface-container-lowest dark:bg-surface-container-lowest text-primary dark:text-primary docked full-width bottom border-t border-outline-variant/20 flat no shadows">
+<div class="w-full px-gutter md:px-margin max-w-[1440px] mx-auto py-space-xl">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-8 mb-12">
+<!-- Left: Brand Philosophy -->
+<div class="md:col-span-5 space-y-4">
+<a class="inline-flex items-center gap-3" href="#">
+<span class="material-symbols-outlined text-primary-container text-[24px]">waves</span>
+<span class="text-headline-md font-headline-md font-extrabold text-primary dark:text-primary">AquaArch</span>
+</a>
+<p class="font-body-sm text-body-sm text-on-surface-variant max-w-sm">
+            High-performance computational luxury rooted in marine biotechnology. Precision marine engineering for biomechanical longevity.
+          </p>
+<div class="flex items-center gap-3 font-mono text-[11px] text-secondary-container">
+<span class="w-2 h-2 rounded-full bg-secondary-container"></span>
+<span>SYSTEM TELEMETRY: ONLINE</span>
+</div>
+</div>
+<!-- Links Columns -->
+<div class="md:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-6">
+<div>
+<h5 class="font-label-sm text-label-sm uppercase tracking-wider text-primary font-semibold mb-3">Science</h5>
+<ul class="space-y-2">
+<li><a class="text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-primary transition-colors duration-200 text-body-sm font-body-sm hover:text-primary-container" href="#">Material Science</a></li>
+<li><a class="text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-primary transition-colors duration-200 text-body-sm font-body-sm hover:text-primary-container" href="#">Telemetry Diagnostic</a></li>
+<li><a class="text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-primary transition-colors duration-200 text-body-sm font-body-sm hover:text-primary-container" href="#">Biomechanics Lab</a></li>
+</ul>
+</div>
+<div>
+<h5 class="font-label-sm text-label-sm uppercase tracking-wider text-primary font-semibold mb-3">Integrity</h5>
+<ul class="space-y-2">
+<li><a class="text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-primary transition-colors duration-200 text-body-sm font-body-sm hover:text-primary-container" href="#">Life Cycle Analysis</a></li>
+<li><a class="text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-primary transition-colors duration-200 text-body-sm font-body-sm hover:text-primary-container" href="#">Privacy Architecture</a></li>
+<li><a class="text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-primary transition-colors duration-200 text-body-sm font-body-sm hover:text-primary-container" href="#">Terms of Sequence</a></li>
+</ul>
+</div>
+<div>
+<h5 class="font-label-sm text-label-sm uppercase tracking-wider text-primary font-semibold mb-3">Navigation</h5>
+<ul class="space-y-2">
+<li><a class="text-secondary-fixed dark:text-secondary-fixed font-semibold text-body-sm font-body-sm" href="#home">Home Overview</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-colors duration-200 text-body-sm font-body-sm" href="#catalog">Insole Tiers</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-colors duration-200 text-body-sm font-body-sm" href="#scanner">3D Arch Tool</a></li>
+</ul>
+</div>
+</div>
+</div>
+<!-- Footer Bottom Copyright & Compliance -->
+<div class="pt-8 border-t border-outline-variant/20 flex flex-col md:flex-row items-center justify-between gap-4 font-body-sm text-body-sm text-on-surface-variant">
+<p>© 2025 AquaArch Biopolymer Kinetics Inc. All rights reserved. Precision marine engineering for biomechanical longevity.</p>
+<div class="flex items-center gap-6 font-mono text-[11px]">
+<span>LAT: 36.8024° N</span>
+<span>LON: 121.7876° W</span>
+<span class="text-primary-container font-semibold">PACIFIC BIO-LABS</span>
+</div>
+</div>
+</div>
+</footer>
+</body></html>

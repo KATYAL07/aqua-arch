@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AquaArch | Timeline, Technology &amp; Story</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Syne:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "secondary-fixed-dim": "#00e290",
+            "on-surface-variant": "#b9cacb",
+            "on-tertiary": "#003824",
+            "surface-variant": "#29373e",
+            "surface-bright": "#2d3b43",
+            "surface-container": "#132129",
+            "primary-container": "#00f2fe",
+            "tertiary-fixed-dim": "#4edea3",
+            "secondary-fixed": "#52ffac",
+            "on-background": "#d6e5ef",
+            "outline-variant": "#3a494b",
+            "background": "#07151c",
+            "primary-fixed-dim": "#00dce6",
+            "primary": "#e0fdff",
+            "inverse-surface": "#d6e5ef",
+            "on-secondary-container": "#007146",
+            "on-primary-fixed-variant": "#004f53",
+            "tertiary": "#e1ffec",
+            "surface-container-low": "#0f1d25",
+            "on-tertiary-container": "#006e4b",
+            "inverse-primary": "#00696f",
+            "secondary": "#f5fff5",
+            "on-secondary-fixed": "#002111",
+            "surface-container-highest": "#29373e",
+            "error": "#ffb4ab",
+            "secondary-container": "#00ffa3",
+            "surface-container-high": "#1e2c33",
+            "on-secondary-fixed-variant": "#005231",
+            "on-primary": "#00373a",
+            "on-primary-fixed": "#002022",
+            "on-primary-container": "#006a70",
+            "on-tertiary-fixed": "#002113",
+            "inverse-on-surface": "#24323a",
+            "surface-container-lowest": "#031017",
+            "surface-tint": "#00dce6",
+            "surface-dim": "#07151c",
+            "primary-fixed": "#6ff6ff",
+            "surface": "#07151c",
+            "on-error-container": "#ffdad6",
+            "tertiary-fixed": "#6ffbbe",
+            "on-secondary": "#003920",
+            "on-error": "#690005",
+            "on-tertiary-fixed-variant": "#005236",
+            "on-surface": "#d6e5ef",
+            "error-container": "#93000a",
+            "outline": "#849495",
+            "tertiary-container": "#67f4b7"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "gutter": "1.5rem",
+            "margin-mobile": "1.25rem",
+            "space-xl": "2.5rem",
+            "space-lg": "1.5rem",
+            "space-sm": "0.5rem",
+            "space-md": "1rem",
+            "space-xs": "0.25rem",
+            "margin": "3rem",
+            "gutter-mobile": "1rem"
+          },
+          "fontFamily": {
+            "headline-lg-mobile": ["Syne"],
+            "display-lg-mobile": ["Syne"],
+            "display-lg": ["Syne"],
+            "label-md": ["Inter"],
+            "body-lg": ["Inter"],
+            "body-md": ["Inter"],
+            "headline-md": ["Syne"],
+            "headline-sm": ["Syne"],
+            "headline-lg": ["Syne"],
+            "label-sm": ["Inter"],
+            "body-sm": ["Inter"]
+          },
+          "fontSize": {
+            "headline-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "display-lg-mobile": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+            "display-lg": ["56px", { "lineHeight": "64px", "letterSpacing": "-0.03em", "fontWeight": "800" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.06em", "fontWeight": "600" }],
+            "body-lg": ["18px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "400" }],
+            "body-md": ["15px", { "lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "400" }],
+            "headline-md": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "letterSpacing": "0em", "fontWeight": "600" }],
+            "headline-lg": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "label-sm": ["10px", { "lineHeight": "14px", "letterSpacing": "0.08em", "fontWeight": "600" }],
+            "body-sm": ["13px", { "lineHeight": "20px", "letterSpacing": "0em", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      display: inline-block;
+      vertical-align: middle;
+      line-height: 1;
+    }
+    .biotech-glow {
+      box-shadow: 0 0 24px -4px rgba(0, 242, 254, 0.25);
+    }
+    .biotech-glow-hover:hover {
+      box-shadow: 0 0 20px rgba(0, 242, 254, 0.45);
+    }
+    .abyssal-glass {
+      background: rgba(8, 29, 38, 0.75);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(0, 242, 254, 0.15);
+    }
+    .benthic-card {
+      background: rgba(5, 19, 26, 0.85);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    .radial-bg {
+      background: radial-gradient(circle at 50% 15%, rgba(0, 242, 254, 0.08) 0%, rgba(3, 16, 23, 0) 70%),
+                  radial-gradient(circle at 85% 60%, rgba(0, 255, 163, 0.05) 0%, rgba(3, 16, 23, 0) 50%);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface antialiased selection:bg-primary-container selection:text-on-primary-fixed radial-bg min-h-screen flex flex-col font-body-md text-body-md">
+<!-- TopNavBar (Shared Component) -->
+<header class="docked full-width top-0 sticky z-50 bg-surface-container-low/70 backdrop-blur-md border-b border-outline-variant/30 shadow-[0_0_24px_-4px_rgba(0,242,254,0.15)]">
+<div class="flex justify-between items-center w-full px-gutter md:px-margin max-w-[1440px] mx-auto py-space-sm">
+<!-- Brand Logo -->
+<a class="text-headline-sm font-headline-sm font-bold tracking-tight text-primary flex items-center gap-2 hover:opacity-95 transition-opacity" href="#">
+<span class="material-symbols-outlined text-primary-container" style="font-variation-settings: 'FILL' 1;">waves</span>
+<span>AquaArch</span>
+</a>
+<!-- Desktop Navigation Links (Active: Timeline & Story) -->
+<nav class="hidden md:flex items-center gap-8">
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-200 text-label-md font-label-md" href="#">Home</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-200 text-label-md font-label-md" href="#">Catalog</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-200 text-label-md font-label-md" href="#">3D Scanner</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-200 text-label-md font-label-md" href="#">Technology</a>
+<a class="text-primary border-b-2 border-primary-container pb-1 font-semibold text-label-md font-label-md" href="#">Timeline &amp; Story</a>
+</nav>
+<!-- Trailing Actions -->
+<div class="flex items-center gap-4">
+<button class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-[#00f2fe] to-[#00ffa3] text-[#030a0e] font-label-md text-label-md biotech-glow-hover active:scale-[0.98] transition-all duration-150">
+<span class="material-symbols-outlined text-sm">view_in_ar</span>
+<span>Open Fit Scanner</span>
+</button>
+<button aria-label="Account" class="text-on-surface-variant hover:text-primary transition-colors duration-200 p-1.5 rounded-full hover:bg-surface-container-high">
+<span class="material-symbols-outlined">account_circle</span>
+</button>
+</div>
+</div>
+</header>
+<main class="flex-grow">
+<!-- Hero Section -->
+<section class="relative pt-16 pb-20 px-gutter md:px-margin max-w-[1440px] mx-auto overflow-hidden">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+<div class="lg:col-span-7 space-y-6">
+<div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full abyssal-glass text-label-sm font-label-sm text-secondary-fixed tracking-wider uppercase">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary-container animate-pulse"></span>
+<span>DEEP-SEA BIOTECH ARCHITECTURE</span>
+</div>
+<h1 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-primary tracking-tight font-extrabold leading-tight">
+            Engineering Nature’s <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary-container via-secondary-fixed to-secondary-container">Infinite Loop</span>
+</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl leading-relaxed">
+            From toxic coastal algal blooms to customized ergonomic biomechanics. The journey, science, and milestones of AquaArch's generative circular kinetic insoles.
+          </p>
+<div class="flex flex-wrap gap-4 pt-2">
+<div class="flex items-center gap-3 px-4 py-3 rounded-lg benthic-card border border-outline-variant/40">
+<span class="material-symbols-outlined text-primary-container">nest_eco_leaf</span>
+<div>
+<p class="text-label-sm font-label-sm text-on-surface-variant">Carbon Delta</p>
+<p class="text-headline-sm font-headline-sm text-secondary-fixed">-82% Footprint</p>
+</div>
+</div>
+<div class="flex items-center gap-3 px-4 py-3 rounded-lg benthic-card border border-outline-variant/40">
+<span class="material-symbols-outlined text-primary-container">biotech</span>
+<div>
+<p class="text-label-sm font-label-sm text-on-surface-variant">Biopolymer Ratio</p>
+<p class="text-headline-sm font-headline-sm text-primary">100% Non-Toxic</p>
+</div>
+</div>
+<div class="flex items-center gap-3 px-4 py-3 rounded-lg benthic-card border border-outline-variant/40">
+<span class="material-symbols-outlined text-secondary-container">footprint</span>
+<div>
+<p class="text-label-sm font-label-sm text-on-surface-variant">Precision Scan</p>
+<p class="text-headline-sm font-headline-sm text-secondary-container">0.3mm Accuracy</p>
+</div>
+</div>
+</div>
+</div>
+<div class="lg:col-span-5 relative">
+<div class="relative w-full aspect-square rounded-2xl overflow-hidden benthic-card biotech-glow p-2 border border-primary-container/20">
+<img class="w-full h-full object-cover rounded-xl opacity-90 hover:scale-105 transition-transform duration-700 ease-out" data-alt="A futuristic biomechanical 3D rendered athletic shoe sole crafted from glowing translucent green and electric cyan marine algae lattice, floating in deep ocean bioluminescent water surrounded by microscopic plankton particulates, volumetric rim lighting, high precision computational luxury aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAxuAmNEC6j2T5IddyGkzZzlHS4ascEibDvggP2gM_EqVp77v3_HmDT3TftlEafNmKB03Q0uL6UtCWwfTi5shGAObmhx_FbPYJ_1AQhHAp9Fill7wYi0vd9Ju9t-cGJnBr8iVdJCY37f06lxPlIg8pMrsold9YUIiu6kuCbh-NOKdf_g2KnxUHH3gM28Wv38SWbilbRWGWFm-74cnXqP9hWnYEpa6AzgN8LWYH9tSXC8OvCzs351WAfVQ"/>
+<div class="absolute bottom-4 left-4 right-4 p-3 rounded-lg bg-surface-container-lowest/80 backdrop-blur-md border border-outline-variant/30 flex justify-between items-center text-label-sm font-label-sm">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container text-sm">device_hub</span>
+<span class="text-primary font-mono">SPECIMEN #ALG-482</span>
+</div>
+<span class="text-secondary-fixed font-mono">LATTICE: DENSE-STABLE</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- SWOT Architectural Analysis Section -->
+<section class="py-16 px-gutter md:px-margin max-w-[1440px] mx-auto border-t border-outline-variant/20">
+<div class="text-center max-w-2xl mx-auto mb-12">
+<p class="text-label-md font-label-md text-primary-container uppercase tracking-wider mb-2">Computational Strategic Framework</p>
+<h2 class="text-headline-lg-mobile md:text-headline-lg font-headline-lg-mobile md:font-headline-lg text-primary font-bold">Biomimicry SWOT Matrix</h2>
+<p class="text-body-md font-body-md text-on-surface-variant mt-2">Rigorous telemetry of market forces, biological constraints, and circular scalability.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- Strengths -->
+<div class="benthic-card rounded-xl p-6 relative overflow-hidden group hover:border-primary-container/50 transition-all duration-300">
+<div class="flex items-center justify-between mb-4">
+<div class="w-12 h-12 rounded-full border-2 border-secondary-container flex items-center justify-center text-headline-sm font-headline-sm text-secondary-container">
+              S
+            </div>
+<span class="text-label-sm font-label-sm text-on-surface-variant font-mono">STR-01</span>
+</div>
+<h3 class="text-headline-sm font-headline-sm text-primary mb-3">Strengths</h3>
+<ul class="space-y-2 text-body-sm font-body-sm text-on-surface-variant">
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-secondary-container text-sm mt-0.5">check_circle</span>
+<span><strong>Ocean-Grown Algae:</strong> Bio-based PHA/PLA harvested directly from eutrophic blooms.</span>
+</li>
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-secondary-container text-sm mt-0.5">check_circle</span>
+<span><strong>Zero Flat-Foot Fatigue:</strong> Generative lattice eliminates plantar shear and pressure peaks.</span>
+</li>
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-secondary-container text-sm mt-0.5">check_circle</span>
+<span><strong>Natural Anti-Microbial:</strong> Marine biopolymers neutralize fungal &amp; odor enzymes naturally.</span>
+</li>
+</ul>
+</div>
+<!-- Weaknesses -->
+<div class="benthic-card rounded-xl p-6 relative overflow-hidden group hover:border-outline transition-all duration-300">
+<div class="flex items-center justify-between mb-4">
+<div class="w-12 h-12 rounded-full border-2 border-outline flex items-center justify-center text-headline-sm font-headline-sm text-outline">
+              W
+            </div>
+<span class="text-label-sm font-label-sm text-on-surface-variant font-mono">WEK-02</span>
+</div>
+<h3 class="text-headline-sm font-headline-sm text-primary mb-3">Weaknesses</h3>
+<ul class="space-y-2 text-body-sm font-body-sm text-on-surface-variant">
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-outline text-sm mt-0.5">help_outline</span>
+<span><strong>Brand Awareness:</strong> Overcoming inertia against legacy petroleum orthotics giants.</span>
+</li>
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-outline text-sm mt-0.5">help_outline</span>
+<span><strong>Early Batch Scale:</strong> Refining supply logistics during low-run regional beta stages.</span>
+</li>
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-outline text-sm mt-0.5">help_outline</span>
+<span><strong>Consumer Science Gap:</strong> Explaining non-pathogenic marine compounding clarity.</span>
+</li>
+</ul>
+</div>
+<!-- Opportunities -->
+<div class="benthic-card rounded-xl p-6 relative overflow-hidden group hover:border-primary-container/50 transition-all duration-300">
+<div class="flex items-center justify-between mb-4">
+<div class="w-12 h-12 rounded-full border-2 border-primary-container flex items-center justify-center text-headline-sm font-headline-sm text-primary-container">
+              O
+            </div>
+<span class="text-label-sm font-label-sm text-on-surface-variant font-mono">OPP-03</span>
+</div>
+<h3 class="text-headline-sm font-headline-sm text-primary mb-3">Opportunities</h3>
+<ul class="space-y-2 text-body-sm font-body-sm text-on-surface-variant">
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-primary-container text-sm mt-0.5">add_circle</span>
+<span><strong>Athletic Footwear Boom:</strong> Surging demand for circular, non-fossil running hardware.</span>
+</li>
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-primary-container text-sm mt-0.5">add_circle</span>
+<span><strong>B2B Partnerships:</strong> Direct API licensing for flagship footwear brand ecosystems.</span>
+</li>
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-primary-container text-sm mt-0.5">add_circle</span>
+<span><strong>Whole-Shoe Architecture:</strong> Scaling compounds to midsoles, outsoles, and knit uppers.</span>
+</li>
+</ul>
+</div>
+<!-- Threats -->
+<div class="benthic-card rounded-xl p-6 relative overflow-hidden group hover:border-error/50 transition-all duration-300">
+<div class="flex items-center justify-between mb-4">
+<div class="w-12 h-12 rounded-full border-2 border-error/70 flex items-center justify-center text-headline-sm font-headline-sm text-error">
+              T
+            </div>
+<span class="text-label-sm font-label-sm text-on-surface-variant font-mono">THR-04</span>
+</div>
+<h3 class="text-headline-sm font-headline-sm text-primary mb-3">Threats</h3>
+<ul class="space-y-2 text-body-sm font-body-sm text-on-surface-variant">
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-error text-sm mt-0.5">warning</span>
+<span><strong>Greenwashing Skepticism:</strong> Industry cynicism from unverifiable eco-claims.</span>
+</li>
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-error text-sm mt-0.5">warning</span>
+<span><strong>Raw Algae Yields:</strong> Climate-induced fluctuation in raw marine biomaterial harvests.</span>
+</li>
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-error text-sm mt-0.5">warning</span>
+<span><strong>Counterfeit Synthetics:</strong> Low-cost imitators misrepresenting non-biodegradable foams.</span>
+</li>
+</ul>
+</div>
+</div>
+</section>
+<!-- Timeline & Roadmap Section (2025 - 2030) -->
+<section class="py-20 px-gutter md:px-margin max-w-[1440px] mx-auto border-t border-outline-variant/20 relative">
+<div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-16 gap-4">
+<div>
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full abyssal-glass text-label-sm font-label-sm text-primary-container uppercase font-mono mb-3">
+<span class="material-symbols-outlined text-sm">timeline</span>
+<span>STRATEGIC VECTOR 2025—2030</span>
+</div>
+<h2 class="text-headline-lg-mobile md:text-headline-lg font-headline-lg-mobile md:font-headline-lg text-primary font-bold">
+            Projected <span class="text-primary-container">Timeline &amp; Story</span>
+</h2>
+</div>
+<p class="text-body-md font-body-md text-on-surface-variant max-w-md">
+          A definitive multi-year progression from benthic synthesis to worldwide biological shoe architecture.
+        </p>
+</div>
+<!-- Timeline Rail -->
+<div class="relative">
+<!-- Center glowing spine (visible on desktop) -->
+<div class="hidden lg:block absolute left-1/2 transform -translate-x-1/2 top-4 bottom-4 w-0.5 bg-gradient-to-b from-primary-container via-secondary-container to-outline-variant/30"></div>
+<div class="space-y-12">
+<!-- 2025 -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+<div class="lg:col-span-5 lg:text-right">
+<span class="text-label-sm font-label-sm text-secondary-fixed font-mono">PHASE I: PROTOCOL</span>
+<h3 class="text-headline-sm font-headline-sm text-primary font-bold mt-1">Genesis &amp; Marine Harvesting Protocols</h3>
+<p class="text-body-sm font-body-sm text-on-surface-variant mt-2">
+                Patenting our proprietary extraction cycle for non-pathogenic <em>Dunaliella</em> and <em>Spirulina</em>, producing zero-emission compounding pellets with tensile elasticity matching vulcanized rubber.
+              </p>
+<div class="mt-3 inline-flex items-center gap-2 px-2.5 py-1 rounded bg-surface-container-high text-xs font-mono text-primary-container">
+                Status: Verified in Lab Tests
+              </div>
+</div>
+<div class="lg:col-span-2 flex justify-center">
+<div class="w-14 h-14 rounded-full abyssal-glass border-2 border-primary-container flex flex-col items-center justify-center biotech-glow z-10 bg-surface-container-lowest">
+<span class="text-label-md font-label-md font-bold text-primary font-mono">2025</span>
+</div>
+</div>
+<div class="lg:col-span-5">
+<div class="p-4 rounded-xl benthic-card border border-outline-variant/30 text-body-sm font-body-sm text-on-surface-variant">
+<span class="text-label-sm font-label-sm font-mono text-primary-container block mb-1">MILESTONE SPECIFICATION</span>
+                Establishment of primary Adriatic &amp; Pacific bioreactor harvesting facilities; proprietary bio-monomer extraction pipeline fully certified.
+              </div>
+</div>
+</div>
+<!-- 2026 -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+<div class="lg:col-span-5 lg:order-3">
+<span class="text-label-sm font-label-sm text-primary-container font-mono">PHASE II: SPATIAL</span>
+<h3 class="text-headline-sm font-headline-sm text-primary font-bold mt-1">AI Spatial Mapping &amp; Supply Chain Rollout</h3>
+<p class="text-body-sm font-body-sm text-on-surface-variant mt-2">
+                Deploying smartphone LiDAR and neural photogrammetry to compile sub-millimeter kinetic arch profiles. Integrating direct additive manufacturing nodes in key regional ports.
+              </p>
+<div class="mt-3 inline-flex items-center gap-2 px-2.5 py-1 rounded bg-surface-container-high text-xs font-mono text-secondary-fixed">
+                Status: In Calibration
+              </div>
+</div>
+<div class="lg:col-span-2 lg:order-2 flex justify-center">
+<div class="w-14 h-14 rounded-full abyssal-glass border-2 border-secondary-container flex flex-col items-center justify-center biotech-glow z-10 bg-surface-container-lowest">
+<span class="text-label-md font-label-md font-bold text-primary font-mono">2026</span>
+</div>
+</div>
+<div class="lg:col-span-5 lg:order-1 lg:text-right">
+<div class="p-4 rounded-xl benthic-card border border-outline-variant/30 text-body-sm font-body-sm text-on-surface-variant">
+<span class="text-label-sm font-label-sm font-mono text-secondary-fixed block mb-1">ENGINEERING DELIVERABLE</span>
+                AquaArch mobile application beta release with proprietary instant gait analysis and parametric lattice generator.
+              </div>
+</div>
+</div>
+<!-- 2027 -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+<div class="lg:col-span-5 lg:text-right">
+<span class="text-label-sm font-label-sm text-secondary-fixed font-mono">PHASE III: COMMERCE</span>
+<h3 class="text-headline-sm font-headline-sm text-primary font-bold mt-1">Commercial Launch &amp; Footwear Partnerships</h3>
+<p class="text-body-sm font-body-sm text-on-surface-variant mt-2">
+                Launching Q1 consumer Direct-to-Consumer platform; strategic OEM integration into tier-1 running shoes and marathons across North America and Europe.
+              </p>
+<div class="mt-3 inline-flex items-center gap-2 px-2.5 py-1 rounded bg-surface-container-high text-xs font-mono text-primary-container">
+                Target: 100,000 Custom Footbeds
+              </div>
+</div>
+<div class="lg:col-span-2 flex justify-center">
+<div class="w-14 h-14 rounded-full abyssal-glass border-2 border-primary-container flex flex-col items-center justify-center biotech-glow z-10 bg-surface-container-lowest">
+<span class="text-label-md font-label-md font-bold text-primary font-mono">2027</span>
+</div>
+</div>
+<div class="lg:col-span-5">
+<div class="p-4 rounded-xl benthic-card border border-outline-variant/30 text-body-sm font-body-sm text-on-surface-variant">
+<span class="text-label-sm font-label-sm font-mono text-primary-container block mb-1">SCALE OBJECTIVE</span>
+                EcoSupport, EcoDomes, and EcoStrides tier rollout covering casual commuter ergonomics to elite competition arches.
+              </div>
+</div>
+</div>
+<!-- 2028 -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+<div class="lg:col-span-5 lg:order-3">
+<span class="text-label-sm font-label-sm text-primary-container font-mono">PHASE IV: EXPANSION</span>
+<h3 class="text-headline-sm font-headline-sm text-primary font-bold mt-1">Biomechanics Lab &amp; Employee Well-being</h3>
+<p class="text-body-sm font-body-sm text-on-surface-variant mt-2">
+                Erecting our deep-sea biomechanical testing campus. Formalizing living wage regenerative supply chain pledges and university circular polymer research chairs.
+              </p>
+<div class="mt-3 inline-flex items-center gap-2 px-2.5 py-1 rounded bg-surface-container-high text-xs font-mono text-secondary-fixed">
+                Status: Capital Allocation Confirmed
+              </div>
+</div>
+<div class="lg:col-span-2 lg:order-2 flex justify-center">
+<div class="w-14 h-14 rounded-full abyssal-glass border-2 border-secondary-fixed flex flex-col items-center justify-center biotech-glow z-10 bg-surface-container-lowest">
+<span class="text-label-md font-label-md font-bold text-primary font-mono">2028</span>
+</div>
+</div>
+<div class="lg:col-span-5 lg:order-1 lg:text-right">
+<div class="p-4 rounded-xl benthic-card border border-outline-variant/30 text-body-sm font-body-sm text-on-surface-variant">
+<span class="text-label-sm font-label-sm font-mono text-secondary-fixed block mb-1">INFRASTRUCTURE GOAL</span>
+                Zero-effluent extrusion facility opens in Trondheim, powered entirely by ocean tidal current turbines.
+              </div>
+</div>
+</div>
+<!-- 2029 -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+<div class="lg:col-span-5 lg:text-right">
+<span class="text-label-sm font-label-sm text-secondary-fixed font-mono">PHASE V: ATHLETIC PROOF</span>
+<h3 class="text-headline-sm font-headline-sm text-primary font-bold mt-1">Olympic Athletic Endorsements &amp; Monetization</h3>
+<p class="text-body-sm font-body-sm text-on-surface-variant mt-2">
+                Achieving enterprise profitability; sponsoring 40+ track and field Olympians equipped with real-time bio-telemetry dynamic footbeds.
+              </p>
+<div class="mt-3 inline-flex items-center gap-2 px-2.5 py-1 rounded bg-surface-container-high text-xs font-mono text-primary-container">
+                Financials: Full Operational Self-Sufficiency
+              </div>
+</div>
+<div class="lg:col-span-2 flex justify-center">
+<div class="w-14 h-14 rounded-full abyssal-glass border-2 border-primary-container flex flex-col items-center justify-center biotech-glow z-10 bg-surface-container-lowest">
+<span class="text-label-md font-label-md font-bold text-primary font-mono">2029</span>
+</div>
+</div>
+<div class="lg:col-span-5">
+<div class="p-4 rounded-xl benthic-card border border-outline-variant/30 text-body-sm font-body-sm text-on-surface-variant">
+<span class="text-label-sm font-label-sm font-mono text-primary-container block mb-1">VALIDATION REPORT</span>
+                Proven 14% energy return increase and 32% joint impact dispersion benchmarked by independent sports laboratories.
+              </div>
+</div>
+</div>
+<!-- 2030 -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+<div class="lg:col-span-5 lg:order-3">
+<span class="text-label-sm font-label-sm text-primary-container font-mono">PHASE VI: COMPLETE CIRCLE</span>
+<h3 class="text-headline-sm font-headline-sm text-primary font-bold mt-1">Whole-Shoe Circular Architecture</h3>
+<p class="text-body-sm font-body-sm text-on-surface-variant mt-2">
+                Transcendence beyond orthotic insoles into complete, fully compostable marine-polymer sneakers. After 1,200km of wear, the entire shoe dissolves in ambient marine compost within 180 days.
+              </p>
+<div class="mt-3 inline-flex items-center gap-2 px-2.5 py-1 rounded bg-surface-container-high text-xs font-mono text-secondary-container">
+                Horizon: True Closed-Loop Footwear
+              </div>
+</div>
+<div class="lg:col-span-2 lg:order-2 flex justify-center">
+<div class="w-14 h-14 rounded-full abyssal-glass border-2 border-secondary-container flex flex-col items-center justify-center biotech-glow z-10 bg-surface-container-lowest">
+<span class="text-label-md font-label-md font-bold text-secondary-container font-mono">2030</span>
+</div>
+</div>
+<div class="lg:col-span-5 lg:order-1 lg:text-right">
+<div class="p-4 rounded-xl benthic-card border border-outline-variant/30 text-body-sm font-body-sm text-on-surface-variant">
+<span class="text-label-sm font-label-sm font-mono text-secondary-container block mb-1">ULTIMATE TARGET</span>
+                Replacement of 14,000 metric tons of EVA / TPU shoe trash annually with biodegradable phytoplankton polymers.
+              </div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Competitor Benchmark & Features Matrix -->
+<section class="py-16 px-gutter md:px-margin max-w-[1440px] mx-auto border-t border-outline-variant/20">
+<div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-12">
+<div>
+<p class="text-label-md font-label-md text-secondary-fixed uppercase tracking-wider mb-2">Comparative Diagnostics</p>
+<h2 class="text-headline-lg-mobile md:text-headline-lg font-headline-lg-mobile md:font-headline-lg text-primary font-bold">
+            Competitor &amp; Architecture Matrix
+          </h2>
+</div>
+<div class="flex items-center gap-6 mt-4 md:mt-0 text-label-sm font-label-sm">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-secondary-container"></span>
+<span class="text-on-surface">Integrated Feature</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full border border-outline-variant"></span>
+<span class="text-on-surface-variant">Absent / Partial</span>
+</div>
+</div>
+</div>
+<!-- High Tech Benchmark Card Table -->
+<div class="benthic-card rounded-2xl overflow-hidden border border-outline-variant/30 biotech-glow">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse min-w-[640px]">
+<thead>
+<tr class="border-b border-outline-variant/30 bg-surface-container-low/50">
+<th class="py-4 px-6 text-label-md font-label-md text-on-surface-variant font-mono">KINETIC METRIC</th>
+<th class="py-4 px-6 text-label-md font-label-md text-primary-container font-bold text-center">
+<div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-high border border-primary-container/40">
+<span class="material-symbols-outlined text-sm">waves</span>
+<span>AquaArch</span>
+</div>
+</th>
+<th class="py-4 px-6 text-label-md font-label-md text-on-surface-variant text-center">Unisole</th>
+<th class="py-4 px-6 text-label-md font-label-md text-on-surface-variant text-center">Bayer Healthcare</th>
+<th class="py-4 px-6 text-label-md font-label-md text-on-surface-variant text-center">Standard Orthotics</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/20 text-body-sm font-body-sm">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container-high/40 transition-colors">
+<td class="py-4 px-6 font-semibold text-primary flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary-fixed text-sm">eco</span>
+<span>Eco-Friendly Compound</span>
+</td>
+<td class="py-4 px-6 text-center">
+<span class="inline-block w-4 h-4 rounded-full bg-secondary-container biotech-glow"></span>
+</td>
+<td class="py-4 px-6 text-center">
+<span class="inline-block w-4 h-4 rounded-full bg-secondary-container/80"></span>
+</td>
+<td class="py-4 px-6 text-center">
+<span class="inline-block w-4 h-4 rounded-full border border-outline-variant"></span>
+</td>
+<td class="py-4 px-6 text-center">
+<span class="inline-block w-4 h-4 rounded-full bg-secondary-container/80"></span>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container-high/40 transition-colors">
+<td class="py-4 px-6 font-semibold text-primary flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container text-sm">airline_seat_recline_extra</span>
+<span>Adaptive Pressure Comfort</span>
+</td>
+<td class="py-4 px-6 text-center">
+<span class="inline-block w-4 h-4 rounded-full bg-secondary-container biotech-glow"></span>
+</td>
+<td class="py-4 px-6 text-center">
+<span class="inline-block w-4 h-4 rounded-full bg-secondary-container/80"></span>
+</td>
+<td class="py-4 px-6 text-center">
+<span class="inline-block w-4 h-4 rounded-full bg-secondary-container/80"></span>
+</td>
+<td class="py-4 px-6 text-center">
+<span class="inline-block w-4 h-4 rounded-full bg-secondary-container/80"></span>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container-high/40 transition-colors">
+<td class="py-4 px-6 font-semibold text-primary flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container text-sm">view_in_ar</span>
+<span>AI 3D Personalization</span>
+</td>
+<td class="py-4 px-6 text-center">
+<span class="inline-block w-4 h-4 rounded-full bg-secondary-container biotech-glow"></span>
+</td>
+<td class="py-4 px-6 text-center">
+<span class="inline-block w-4 h-4 rounded-full border border-outline-variant"></span>
+</td>
+<td class="py-4 px-6 text-center">
+<span class="inline-block w-4 h-4 rounded-full border border-outline-variant"></span>
+</td>
+<td class="py-4 px-6 text-center">
+<span class="inline-block w-4 h-4 rounded-full border border-outline-variant"></span>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-surface-container-high/40 transition-colors">
+<td class="py-4 px-6 font-semibold text-primary flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary-fixed text-sm">all_inclusive</span>
+<span>Full Marine Circularity</span>
+</td>
+<td class="py-4 px-6 text-center">
+<span class="inline-block w-4 h-4 rounded-full bg-secondary-container biotech-glow"></span>
+</td>
+<td class="py-4 px-6 text-center">
+<span class="inline-block w-4 h-4 rounded-full border border-outline-variant"></span>
+</td>
+<td class="py-4 px-6 text-center">
+<span class="inline-block w-4 h-4 rounded-full border border-outline-variant"></span>
+</td>
+<td class="py-4 px-6 text-center">
+<span class="inline-block w-4 h-4 rounded-full border border-outline-variant"></span>
+</td>
+</tr>
+<!-- Row 5 -->
+<tr class="hover:bg-surface-container-high/40 transition-colors">
+<td class="py-4 px-6 font-semibold text-primary flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary-container text-sm">sanitizer</span>
+<span>Bacterial Degradation Resistance</span>
+</td>
+<td class="py-4 px-6 text-center">
+<span class="inline-block w-4 h-4 rounded-full bg-secondary-container biotech-glow"></span>
+</td>
+<td class="py-4 px-6 text-center">
+<span class="inline-block w-4 h-4 rounded-full border border-outline-variant"></span>
+</td>
+<td class="py-4 px-6 text-center">
+<span class="inline-block w-4 h-4 rounded-full bg-secondary-container/80"></span>
+</td>
+<td class="py-4 px-6 text-center">
+<span class="inline-block w-4 h-4 rounded-full border border-outline-variant"></span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<!-- Scientific Safety & Biotech FAQ Section -->
+<section class="py-16 px-gutter md:px-margin max-w-[1440px] mx-auto border-t border-outline-variant/20">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+<div class="lg:col-span-5 space-y-4">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full abyssal-glass text-label-sm font-label-sm text-primary-container font-mono">
+<span class="material-symbols-outlined text-sm">science</span>
+<span>CLINICAL DIAGNOSTICS</span>
+</div>
+<h2 class="text-headline-lg-mobile md:text-headline-lg font-headline-lg-mobile md:font-headline-lg text-primary font-bold">
+            Scientific Safety &amp; Skin Biocompatibility
+          </h2>
+<p class="text-body-md font-body-md text-on-surface-variant">
+            A deep-dive into how marine algae compounds are stabilized, sterilised, and structurally configured to surpass synthetic foams in hygiene and durability.
+          </p>
+<div class="p-5 rounded-xl benthic-card border border-primary-container/20">
+<div class="flex items-center gap-3 mb-2 text-secondary-fixed">
+<span class="material-symbols-outlined">verified_user</span>
+<span class="font-bold text-body-md font-body-md">Hypoallergenic Marine Extraction</span>
+</div>
+<p class="text-body-sm font-body-sm text-on-surface-variant">
+              Every batch undergoes strict microbial centrifugal fractionation to eliminate all cellular antigens, ensuring 100% dermal safety for hypersensitive feet.
+            </p>
+</div>
+</div>
+<div class="lg:col-span-7 space-y-4">
+<!-- Accordion item 1 -->
+<div class="benthic-card rounded-xl p-6 border border-outline-variant/30">
+<h3 class="text-headline-sm font-headline-sm text-primary font-semibold flex items-center gap-3">
+<span class="material-symbols-outlined text-primary-container">coronavirus</span>
+<span>Does ocean algae irritate skin or degrade inside athletic footwear?</span>
+</h3>
+<div class="mt-4 text-body-sm font-body-sm text-on-surface-variant space-y-3 pl-8 border-l border-outline-variant/40">
+<p>
+<strong>Zero Infection Risk:</strong> AquaArch synthesizes solely non-pathogenic, pharmaceutical-grade algae species that lack any endotoxins or irritants capable of infecting human epidermal tissue.
+              </p>
+<p>
+<strong>Sweat &amp; Thermal Resistance:</strong> Our algal polysaccharides are thermo-crosslinked with bio-PLA and Polyhydroxybutyrate (PHB). This produces high-density crystalline structures that remain completely inert to sweat acidity, friction heat, and moisture. They will not dissolve, ferment, or break down inside your shoes during daily high-intensity training.
+              </p>
+</div>
+</div>
+<!-- Micro-Grid of Non-Pathogenic Species -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+<div class="p-4 rounded-xl benthic-card border border-outline-variant/30">
+<div class="flex justify-between items-start mb-2">
+<span class="text-label-md font-label-md text-secondary-container font-mono">Spirulina (Arthrospira)</span>
+<span class="text-xs text-on-surface-variant">Food-grade</span>
+</div>
+<p class="text-body-sm font-body-sm text-on-surface-variant">
+                Standard dietary supplement worldwide; provides natural elasticity and shock absorption without foreign protein reaction.
+              </p>
+</div>
+<div class="p-4 rounded-xl benthic-card border border-outline-variant/30">
+<div class="flex justify-between items-start mb-2">
+<span class="text-label-md font-label-md text-secondary-container font-mono">Dunaliella salina</span>
+<span class="text-xs text-on-surface-variant">Cosmetic-grade</span>
+</div>
+<p class="text-body-sm font-body-sm text-on-surface-variant">
+                Extensively applied in regenerative skincare; natural carotenoids shield foot tissues from friction oxidative stress.
+              </p>
+</div>
+<div class="p-4 rounded-xl benthic-card border border-outline-variant/30">
+<div class="flex justify-between items-start mb-2">
+<span class="text-label-md font-label-md text-primary-container font-mono">Chlorella vulgaris</span>
+<span class="text-xs text-on-surface-variant">Dermatologic-grade</span>
+</div>
+<p class="text-body-sm font-body-sm text-on-surface-variant">
+                High tensile cell wall structure utilized for mechanical arch scaffolding and perpetual anti-odor neutralization.
+              </p>
+</div>
+<div class="p-4 rounded-xl benthic-card border border-outline-variant/30">
+<div class="flex justify-between items-start mb-2">
+<span class="text-label-md font-label-md text-primary-container font-mono">Haematococcus pluvialis</span>
+<span class="text-xs text-on-surface-variant">Medical-grade</span>
+</div>
+<p class="text-body-sm font-body-sm text-on-surface-variant">
+                Natural astaxanthin stabilizes the polymer against UV aging and high shear stress encountered in marathons.
+              </p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Community & Press Channels Section -->
+<section class="py-16 px-gutter md:px-margin max-w-[1440px] mx-auto border-t border-outline-variant/20">
+<div class="rounded-2xl p-8 md:p-12 abyssal-glass border border-primary-container/30 biotech-glow relative overflow-hidden">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+<div class="lg:col-span-8 space-y-4">
+<div class="inline-flex items-center gap-2 text-label-sm font-label-sm text-secondary-fixed font-mono">
+<span class="material-symbols-outlined text-sm">campaign</span>
+<span>GLOBAL ECOSYSTEM &amp; MEDIA</span>
+</div>
+<h2 class="text-headline-lg-mobile md:text-headline-lg font-headline-lg-mobile md:font-headline-lg text-primary font-bold">
+              Join the Kinetic Algae Revolution
+            </h2>
+<p class="text-body-md font-body-md text-on-surface-variant max-w-xl">
+              Connect with our biomechanical engineers, download whitepapers, or follow real-time ocean bloom cleanup telemetry on our interactive public dashboard.
+            </p>
+<div class="flex flex-wrap gap-4 pt-2">
+<a class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-surface-container-high border border-outline-variant/40 hover:border-primary-container text-primary text-label-md font-label-md hover:bg-surface-bright transition-all" href="#">
+<span class="material-symbols-outlined text-primary-container">article</span>
+<span>Download Biotech Whitepaper</span>
+</a>
+<a class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-surface-container-high border border-outline-variant/40 hover:border-secondary-fixed text-primary text-label-md font-label-md hover:bg-surface-bright transition-all" href="#">
+<span class="material-symbols-outlined text-secondary-container">hub</span>
+<span>Discord Engineering Node</span>
+</a>
+</div>
+</div>
+<div class="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col gap-4 items-center justify-center">
+<div class="w-full p-4 rounded-xl bg-surface-container-lowest/80 border border-outline-variant/30 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary-container">qr_code_2</span>
+<div>
+<p class="text-body-sm font-body-sm font-bold text-primary">Scan to Test Fit</p>
+<p class="text-xs text-on-surface-variant font-mono">iOS &amp; Android LiDAR</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-secondary-fixed">arrow_forward</span>
+</div>
+<div class="w-full p-4 rounded-xl bg-surface-container-lowest/80 border border-outline-variant/30 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary-fixed">rss_feed</span>
+<div>
+<p class="text-body-sm font-body-sm font-bold text-primary">Press Dispatch</p>
+<p class="text-xs text-on-surface-variant font-mono">BioMaterial Gazette '25</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-primary-container">open_in_new</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer (Shared Component) -->
+<footer class="docked full-width bottom bg-surface-container-lowest border-t border-outline-variant/20">
+<div class="w-full px-gutter md:px-margin max-w-[1440px] mx-auto py-space-xl">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-8 mb-12">
+<div class="md:col-span-5 space-y-4">
+<a class="text-headline-md font-headline-md font-extrabold text-primary flex items-center gap-2" href="#">
+<span class="material-symbols-outlined text-primary-container" style="font-variation-settings: 'FILL' 1;">waves</span>
+<span>AquaArch</span>
+</a>
+<p class="text-body-sm font-body-sm text-on-surface-variant max-w-sm">
+            Precision marine engineering for biomechanical longevity. Transformative footbed orthotics synthetically derived from deep ocean macroalgal compounds.
+          </p>
+</div>
+<div class="md:col-span-7 flex flex-wrap justify-between gap-6">
+<div class="space-y-3">
+<p class="text-label-md font-label-md text-primary font-bold uppercase tracking-wider">Scientific Architecture</p>
+<ul class="space-y-2 text-body-sm font-body-sm">
+<li><a class="text-on-surface-variant hover:text-primary transition-colors duration-200" href="#">Material Science</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-colors duration-200" href="#">Telemetry Diagnostic</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-colors duration-200" href="#">Biomechanics Lab</a></li>
+</ul>
+</div>
+<div class="space-y-3">
+<p class="text-label-md font-label-md text-primary font-bold uppercase tracking-wider">Compliance &amp; Protocols</p>
+<ul class="space-y-2 text-body-sm font-body-sm">
+<li><a class="text-on-surface-variant hover:text-primary transition-colors duration-200" href="#">Life Cycle Analysis</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-colors duration-200" href="#">Privacy Architecture</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-colors duration-200" href="#">Terms of Sequence</a></li>
+</ul>
+</div>
+<div class="space-y-3">
+<p class="text-label-md font-label-md text-primary font-bold uppercase tracking-wider">Telemetry State</p>
+<div class="flex items-center gap-2 text-xs font-mono text-secondary-fixed">
+<span class="w-2 h-2 rounded-full bg-secondary-container animate-ping"></span>
+<span>Bioreactors: Online (99.8%)</span>
+</div>
+<p class="text-xs text-on-surface-variant font-mono">Location: 59°54'N 10°45'E</p>
+</div>
+</div>
+</div>
+<div class="pt-8 border-t border-outline-variant/10 flex flex-col sm:flex-row justify-between items-center gap-4 text-label-sm font-label-sm text-on-surface-variant">
+<p>© 2025 AquaArch Biopolymer Kinetics Inc. All rights reserved. Precision marine engineering for biomechanical longevity.</p>
+<div class="flex gap-6">
+<a class="hover:text-primary transition-colors" href="#">Privacy</a>
+<a class="hover:text-primary transition-colors" href="#">Security</a>
+<a class="hover:text-primary transition-colors" href="#">Telemetry API</a>
+</div>
+</div>
+</div>
+</footer>
+</body></html>
